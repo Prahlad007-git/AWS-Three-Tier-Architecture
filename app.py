@@ -1,12 +1,12 @@
 from flask import Flask, request, jsonify
 import pymysql
- 
+import os 
 app = Flask(__name__)
  
 DB_CONFIG = {
-    'host':   'RDS-ENDPOINT',   # Replace after Step 8
+    'host':   'three-tier-db.c780w4wa6hzs.ap-south-1.rds.amazonaws.com',   # Replace after Step 8
     'user':   'admin',
-    'password': 'YourPassword123!',
+    'password': os.environ.get('DB_PASSWORD'),
     'db':     'feedbackdb',
     'cursorclass': pymysql.cursors.DictCursor
 }
